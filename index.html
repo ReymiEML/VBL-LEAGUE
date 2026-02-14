@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>VBL League - San Valentín</title>
+
+<style>
+body{
+    margin:0;
+    font-family: 'Segoe UI', sans-serif;
+    text-align:center;
+    overflow:hidden;
+    background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #ffdde1, #ffc3a0);
+    background-size: 400% 400%;
+    animation: fondoAnimado 10s ease infinite;
+    color:white;
+}
+
+@keyframes fondoAnimado{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+.pantalla{
+    display:none;
+    height:100vh;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+}
+
+input{
+    padding:10px;
+    font-size:16px;
+    border-radius:8px;
+    border:none;
+}
+
+button{
+    margin-top:20px;
+    padding:12px 25px;
+    font-size:16px;
+    border:none;
+    border-radius:25px;
+    cursor:pointer;
+    background:#ff4d6d;
+    color:white;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.1);
+    background:#ff1e4d;
+}
+
+/* Latido */
+.latido{
+    font-size:50px;
+    animation: latir 1s infinite;
+}
+
+@keyframes latir{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.2);}
+    100%{transform:scale(1);}
+}
+
+/* Corazones flotando */
+.corazon{
+    position:absolute;
+    font-size:20px;
+    animation: flotar 6s linear infinite;
+    opacity:0.8;
+}
+
+@keyframes flotar{
+    0%{ transform: translateY(100vh) scale(0.8); opacity:1; }
+    100%{ transform: translateY(-10vh) scale(1.5); opacity:0; }
+}
+
+/* Brillitos */
+.brillo{
+    position:absolute;
+    width:5px;
+    height:5px;
+    background:white;
+    border-radius:50%;
+    animation: brillar 3s linear infinite;
+}
+
+@keyframes brillar{
+    0%{opacity:0;}
+    50%{opacity:1;}
+    100%{opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- Pantalla 1 -->
+<div id="pantalla1" class="pantalla" style="display:flex;">
+    <h1>Ingresa tu user del juego 🎮</h1>
+    <input type="text" id="user" placeholder="Escribe tu user">
+    <button onclick="bienvenida()">Continuar</button>
+</div>
+
+<!-- Pantalla 2 -->
+<div id="pantalla2" class="pantalla">
+    <h1 id="mensajeBienvenida"></h1>
+    <button onclick="sanValentin()">Siguiente</button>
+</div>
+
+<!-- Pantalla 3 -->
+<div id="pantalla3" class="pantalla">
+    <h1 class="latido">❤️ ¡Feliz San Valentín! ❤️</h1>
+    <p id="mensajeRomantico" style="font-size:22px; margin-top:10px;"></p>
+    <button onclick="mensajeFinal()">Siguiente</button>
+</div>
+
+<!-- Pantalla 4 -->
+<div id="pantalla4" class="pantalla">
+    <h1>
+        Espero que sigas disfrutando de nuestro servidor 💖<br><br>
+        y gracias por hacer <b>VBL LEAGUE</b> un mejor server ✨
+    </h1>
+</div>
+
+<script>
+let nombre = "";
+
+function cambiarPantalla(actual, siguiente){
+    document.getElementById(actual).style.display="none";
+    document.getElementById(siguiente).style.display="flex";
+}
+
+function bienvenida(){
+    nombre = document.getElementById("user").value;
+    if(nombre === ""){
+        alert("Por favor escribe tu user");
+        return;
+    }
+    document.getElementById("mensajeBienvenida").innerHTML =
+        "Bienvenido " + nombre + " 🎮🔥";
+    cambiarPantalla("pantalla1","pantalla2");
+}
+
+function sanValentin(){
+    cambiarPantalla("pantalla2","pantalla3");
+
+    document.getElementById("mensajeRomantico").innerHTML =
+        nombre + ", gracias por formar parte de esta hermosa comunidad 💕";
+
+    lanzarCorazones();
+    lanzarBrillos();
+}
+
+function mensajeFinal(){
+    cambiarPantalla("pantalla3","pantalla4");
+}
+
+function lanzarCorazones(){
+    setInterval(()=>{
+        let corazon = document.createElement("div");
+        corazon.className="corazon";
+        corazon.innerHTML="💖";
+        corazon.style.left = Math.random()*100 + "vw";
+        corazon.style.fontSize = (20 + Math.random()*30) + "px";
+        document.body.appendChild(corazon);
+
+        setTimeout(()=>{ corazon.remove(); },6000);
+    },400);
+}
+
+function lanzarBrillos(){
+    setInterval(()=>{
+        let brillo = document.createElement("div");
+        brillo.className="brillo";
+        brillo.style.left = Math.random()*100 + "vw";
+        brillo.style.top = Math.random()*100 + "vh";
+        document.body.appendChild(brillo);
+
+        setTimeout(()=>{ brillo.remove(); },3000);
+    },300);
+}
+</script>
+
+</body>
+</html>
